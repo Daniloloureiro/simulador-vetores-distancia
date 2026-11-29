@@ -1,32 +1,57 @@
 <div align="center">
 
-# 🌐 Simulador Interativo de Vetores de Distância
-### Bellman-Ford & Protocolo RIP (RFC 2453)
-**Universidade Federal do Pará (UFPA) — Redes de Computadores II**
+# Distance-Vector Routing Simulator (Bellman-Ford & RIP)
+**Interactive Protocol Simulation · Split Horizon & Poisoned Reverse · RFC 2453**
 
-[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/Daniloloureiro/simulador-vetores-distancia)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B%20Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](js/)
-[![HTML5 & Canvas](https://img.shields.io/badge/HTML5-Canvas%2060%20FPS-E34F26?style=for-the-badge&logo=html5&logoColor=white)](index.html)
-[![Tests: Passing](https://img.shields.io/badge/Tests-100%25%20Passing-brightgreen?style=for-the-badge&logo=node.js&logoColor=white)](tests/)
-[![Academic: UFPA](https://img.shields.io/badge/Instituição-UFPA-003366?style=for-the-badge)](https://www.ufpa.br)
-
-<br/>
-
-> **Uma plataforma educacional interativa de alto impacto visual para aprendizado, experimentação matemática e demonstração do algoritmo de Vetor de Distâncias, loops de roteamento e técnicas de mitigação.**
-
-[Recursos Principais](#-recursos-principais) •
-[Cenários Didáticos](#-cenários-didáticos-inclusos) •
-[Roteiro de Apresentação](#-roteiro-para-apresentação-oral-10-min) •
-[Arquitetura](#-arquitetura-do-projeto) •
-[Como Executar](#-como-executar) •
-[Autor](#-autor--créditos)
-
----
+[![CI](https://github.com/Daniloloureiro/simulador-vetores-distancia/actions/workflows/ci.yml/badge.svg)](https://github.com/Daniloloureiro/simulador-vetores-distancia/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B%20Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](js/)
+[![HTML5 Canvas](https://img.shields.io/badge/Canvas-60%20FPS-E34F26?style=flat-square&logo=html5&logoColor=white)](index.html)
+[![Institution: UFPA](https://img.shields.io/badge/UFPA-Computer%20Networks-003366?style=flat-square)](https://www.ufpa.br)
 
 </div>
 
-## 📌 Contexto & Propósito Acadêmico
+---
+
+## English Overview
+
+### Problem Solved
+Distance-vector routing protocols such as **RIP (RFC 2453)** rely on decentralized asynchronous vector exchanges governed by the **Bellman-Ford equation**:
+
+$$D_x(y) = \min_v \{ c(x, v) + D_v(y) \}$$
+
+While concise mathematically, phenomena like **routing loops**, **count-to-infinity** ($\infty = 16$), and mitigation via **Split Horizon with Poisoned Reverse** are notoriously opaque without step-by-step state inspection. This simulator provides a deterministic protocol engine decoupled from a 60 FPS HTML5 Canvas visualizer and a formal Node.js verification suite.
+
+### Architecture
+
+```mermaid
+flowchart LR
+    subgraph Engine["Protocol Engine (Pure ES6)"]
+        G["graph.js (Topology)"] --> R["router.js (Routing Tables)"]
+        BF["bellman_ford.js (RFC 2453 + Poisoned Reverse)"] --> R
+        R --> S["simulator.js (Discrete Rounds & Events)"]
+    end
+    subgraph Presentation["Interactive UI & 60 FPS Canvas"]
+        S --> C["canvas.js & animations.js"]
+        S --> T["tables_view.js & inspector.js"]
+        P["presets.js (6 Canonical Scenarios)"] --> S
+    end
+    Tests["Node.js Test Suite (tests/)"] -.->|"Verifies convergence & loops"| Engine
+```
+
+### Stack & Quickstart
+- **Stack:** Vanilla JavaScript (ES6 Modules, zero external runtime dependencies), HTML5 Canvas, CSS3, Node.js automated test suite, GitHub Actions CI.
+- **Run Locally & Verify Tests:**
+  ```bash
+  git clone https://github.com/Daniloloureiro/simulador-vetores-distancia.git
+  cd simulador-vetores-distancia
+  npm test                      # Runs Bellman-Ford, Count-to-Infinity & Poisoned Reverse checks
+  python3 -m http.server 8080   # Serve locally at http://localhost:8080
+  ```
+
+---
+
+## Documentação Completa (PT-BR) — Contexto & Propósito Acadêmico
 
 Este simulador foi concebido e desenvolvido para a disciplina de **Redes de Computadores II** na **Universidade Federal do Pará (UFPA)**. O objetivo é superar a abstração teórica comumente associada ao ensino de algoritmos de roteamento, permitindo que estudantes e professores:
 
